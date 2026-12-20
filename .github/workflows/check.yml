@@ -1,0 +1,40 @@
+# Checks every pull request to the site. The logic is in tools/check_site.py; see its
+# docstring and the README. Pages deploys from main, so these run before anything goes live.
+name: Site checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Generated pages are up to date
+        run: |
+          python3 tools/build_privacy.py
+          python3 tools/build_pages.py
+          if ! git diff --exit-code --stat; then
+            echo "::error::Generated pages differ from tools/build_privacy.py / tools/build_pages.py. Run both scripts and commit the result."
+            exit 1
+          fi
+
+      - name: Site checks (protected URLs, web build folders, links, PR scope)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: python3 tools/check_site.py --base "$BASE_SHA" --head-ref "$HEAD_REF"
