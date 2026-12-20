@@ -20,7 +20,7 @@ APPS = [
         "name": "BandIt",
         "store_name": "BandIt Five in a Row",
         "package": "com.jamesmorristudios.bandit",
-        "web": False,
+        "web": True,
         "icon": "/images/bandit-five.png",
         "privacy": "/bandit-five-privacy-policy.html",
         "tagline": "Play cards to claim squares and make rows of five.",
