@@ -4,7 +4,8 @@ usage: python3 tools/build_pages.py   (run from the repository root)
 
 Each game's web build (a PWA) lives in <dir>/play/ and is delivered by the game's own
 repository; this script never writes there. The "Play in your browser" button is shown
-only when <dir>/play/index.html exists, so re-run this script after a web build lands.
+when an app has "web": True. Turn it on in a site PR after the app's first build PR is
+merged; tools/check_site.py fails the link check if it's on before the build exists.
 
 The privacy policy pages are separate (tools/build_privacy.py) and keep their URLs.
 """
@@ -19,6 +20,7 @@ APPS = [
         "name": "BandIt",
         "store_name": "BandIt Five in a Row",
         "package": "com.jamesmorristudios.bandit",
+        "web": False,
         "icon": "/images/bandit-five.png",
         "privacy": "/bandit-five-privacy-policy.html",
         "tagline": "Play cards to claim squares and make rows of five.",
@@ -51,6 +53,7 @@ two or four players.""",
         "name": "One & Up",
         "store_name": "One & Up",
         "package": "com.jamesmorrisstudios.oneandup",
+        "web": False,
         "icon": "/images/one-and-up.png",
         "privacy": "/one-and-up-privacy-policy.html",
         "tagline": "Slide and merge numbers to grow all four sides of the board.",
@@ -84,6 +87,7 @@ reach 150,000.""",
         "name": "Match the Block",
         "store_name": "Match the Block",
         "package": "com.jamesmorrisstudios.matchblocks",
+        "web": False,
         "icon": "/images/match-the-block.png",
         "privacy": "/match-the-block-privacy-policy.html",
         "tagline": "Tap every block of the target colour before time runs out.",
@@ -118,6 +122,7 @@ turtle, which slows the game down when it gets too fast.""",
         "store_name": "Randomly RemindMe",
         # Not on Google Play at the moment (2026-12-20); set the package to show the button.
         "package": None,
+        "web": False,
         "icon": "/images/randomly-remindme.png",
         "privacy": "/randomly-remindme-privacy-policy.html",
         "tagline": "Reminders that arrive at random times through the day.",
@@ -204,7 +209,7 @@ def main():
                 f'      <a class="play-badge" href="{PLAY_URL.format(app["package"])}">'
                 f'<img src="/images/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>'
             )
-        if os.path.exists(os.path.join(app["dir"], "play", "index.html")):
+        if app["web"]:
             actions.append(f'      <a class="button secondary" href="/{app["dir"]}/play/">Play in your browser</a>')
         w, h = app["screen_size"]
         screens = "\n".join(

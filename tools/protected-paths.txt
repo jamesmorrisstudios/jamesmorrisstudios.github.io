@@ -1,0 +1,7 @@
+# URLs that must never move or disappear: Google Play listings (and the apps
+# themselves) link to them. tools/check_site.py fails a PR that removes any of these,
+# and also fails if a *-privacy-policy.html file exists that isn't listed here.
+bandit-five-privacy-policy.html
+match-the-block-privacy-policy.html
+one-and-up-privacy-policy.html
+randomly-remindme-privacy-policy.html
