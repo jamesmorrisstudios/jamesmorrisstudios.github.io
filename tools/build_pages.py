@@ -47,6 +47,33 @@ two or four players.""",
         "screen_size": (540, 960),
     },
     {
+        "dir": "one-and-up",
+        "name": "One & Up",
+        "store_name": "One & Up",
+        "package": "com.jamesmorrisstudios.oneandup",
+        "icon": "/images/one-and-up.png",
+        "privacy": "/one-and-up-privacy-policy.html",
+        "tagline": "Slide and merge numbers to grow all four sides of the board.",
+        "about": [
+            """Swipe to slide the numbered blocks in the middle of the board. When a block
+meets one of the same number it merges and goes up by one, and that includes the fixed
+blocks around the edges, which only ever grow.""",
+            """Each side's score is the sum of its blocks, and the four sides multiply
+together, so growing them evenly scores far more than building up one. Keep going until
+the middle fills up, and try to reach 150,000.""",
+        ],
+        "features": [
+            "A 6×6 board: a 4×4 sliding centre inside four growing edges",
+            "Swipe, or tap an edge, to slide",
+            "Your top 10 games and total play time",
+            "Light and dark themes, with Material You colours on Android",
+            "Achievements and leaderboards with Google Play Games (Android app)",
+            "No ads and no in-app purchases",
+        ],
+        "screenshots": [],
+        "screen_size": (540, 960),
+    },
+    {
         "dir": "match-the-block",
         "name": "Match the Block",
         "store_name": "Match the Block",
@@ -142,10 +169,10 @@ def main():
         about = "\n".join(f"    <p>{p}</p>" for p in app["about"])
         features = "\n".join(f"      <li>{html.escape(f)}</li>" for f in app["features"])
         page = PAGE.format(
-            title=f"{app['name']} - James Morris Studios",
+            title=html.escape(f"{app['name']} - James Morris Studios"),
             description=html.escape(f"{app['store_name']} for Android. {app['tagline']}"),
             icon=app["icon"],
-            name=app["name"],
+            name=html.escape(app["name"]),
             tagline=app["tagline"],
             actions="\n".join(actions),
             screens=screens,
