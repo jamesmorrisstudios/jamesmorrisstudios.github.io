@@ -120,15 +120,18 @@ turtle, which slows the game down when it gets too fast.""",
             """Trouble drinking enough water during the day? Want a nudge to step away from
 the screen now and then? Set up as many reminders as you like, and each one arrives at
 random times within the hours you choose, so they are harder to tune out.""",
-            """Run them every day or only on the days you pick, spread them out evenly if you
-prefer, and give each reminder its own text and sound.""",
+            """Run them every day or only on the days you pick, give each reminder its own
+text and sound, and snooze, complete or dismiss them straight from the notification.""",
         ],
         "features": [
             "Any number of reminders, each set up on its own",
             "Start and end times, and how many reminders during the day",
-            "Random times, or evenly spread if you prefer",
+            "Random times spread through the window, or specific times, or every few minutes or hours",
             "Choose which days of the week each reminder runs",
             "Your own notification text, tone and vibration",
+            "Snooze, complete or dismiss from the notification",
+            "A history of when each reminder was shown, completed or dismissed",
+            "Back up your reminders to a file and restore them",
         ],
         "screenshots": [],
         "screen_size": (540, 960),
