@@ -1,0 +1,10 @@
+<!-- Material Icons "Outlined.Leaderboard", Apache License 2.0 (see docs/assets.md) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16,11 V3 H8 v6 H2 v12 h20 V11 H16 Z M10,5 h4 v14 h-4 V5 Z M4,11 h4 v8 H4 V11 Z M20,19 h-4 v-6 h4 V19 Z" />
+</vector>
