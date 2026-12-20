@@ -58,9 +58,10 @@ two or four players.""",
             """Swipe to slide the numbered blocks in the middle of the board. When a block
 meets one of the same number it merges and goes up by one, and that includes the fixed
 blocks around the edges, which only ever grow.""",
-            """Each side's score is the sum of its blocks, and the four sides multiply
-together, so growing them evenly scores far more than building up one. Keep going until
-the middle fills up, and try to reach 150,000.""",
+            """Each side scores for how much its blocks have grown, and the four sides
+multiply together, with the weakest side dragging the others down, so growing them evenly
+scores far more than building up one. Keep going until the middle fills up, and try to
+reach 150,000.""",
         ],
         "features": [
             "A 6×6 board: a 4×4 sliding centre inside four growing edges",
