@@ -99,7 +99,12 @@ turtle, which slows the game down when it gets too fast.""",
             "Achievements and leaderboards with Google Play Games (Android app)",
             "No ads and no in-app purchases",
         ],
-        "screenshots": [],
+        "screenshots": [
+            ("/images/match-the-block/screen-1.webp", "A game in progress in the light theme: the target colour fills the score panel, with the score, combo streak, diamonds and the turtle, above a 5 by 5 board of coloured blocks"),
+            ("/images/match-the-block/screen-2.webp", "The same game screen in the dark theme, with red as the target colour"),
+            ("/images/match-the-block/screen-3.webp", "The Game Over screen at 22,500 points, with Try Again over the board"),
+            ("/images/match-the-block/screen-4.webp", "High Scores: total play time and longest game above the top games, each with its score, date and length"),
+        ],
         "screen_size": (540, 960),
     },
 ]
