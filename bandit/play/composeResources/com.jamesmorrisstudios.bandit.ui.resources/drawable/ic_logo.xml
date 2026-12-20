@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon as one vector, for the drawer header -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <clip-path android:pathData="M64,0H448A64,64 0,0 1,512,64V448A64,64 0,0 1,448,512H64A64,64 0,0 1,0,448V64A64,64 0,0 1,64,0Z" />
+
+        <path android:fillColor="#42A5F5" android:pathData="M-128,-128H640V102.4H-128Z" />
+        <path android:fillColor="#FFA726" android:pathData="M-128,102.4H640V307.2H-128Z" />
+        <path android:fillColor="#66BB6A" android:pathData="M-128,307.2H409.6V409.6H-128Z" />
+        <path android:fillColor="#EF5350" android:pathData="M-128,409.6H409.6V640H-128Z" />
+        <path android:fillColor="#FFA726" android:pathData="M409.6,307.2H640V640H409.6Z" />
+        <!-- Grid lines -->
+        <path android:strokeColor="#99FFFFFF" android:strokeWidth="3"
+            android:pathData="M102.4,-128V640M204.8,-128V640M307.2,-128V640M409.6,-128V640M-128,102.4H640M-128,204.8H640M-128,307.2H640M-128,409.6H640" />
+    
+        <path android:fillColor="#000000" android:pathData="M0,85H512V200Q470,238 380,238Q300,238 272,214Q256,202 240,214Q212,238 132,238Q42,238 0,200Z" />
+        <!-- Eyes: a green square with a black piece, a red square with a purple piece -->
+        <path android:fillColor="#66BB6A" android:pathData="M105,152A50,25 0,1 1,205,152A50,25 0,1 1,105,152Z" />
+        <path android:fillColor="#000000" android:pathData="M138,135H172V169H138Z" />
+        <path android:fillColor="#EF5350" android:pathData="M307,152A50,25 0,1 1,407,152A50,25 0,1 1,307,152Z" />
+        <path android:fillColor="#9C27B0" android:pathData="M339,152A18,18 0,1 1,375,152A18,18 0,1 1,339,152Z" />
+        <!-- Nose -->
+        <path android:fillColor="#9C27B0" android:pathData="M242,255A14,14 0,1 1,270,255A14,14 0,1 1,242,255Z" />
+        <!-- Mouth -->
+        <path android:strokeColor="#9C27B0" android:strokeWidth="11"
+            android:pathData="M154,318H358A40,40 0,0 1,358,398H154A40,40 0,0 1,154,318Z" />
+    </vector>

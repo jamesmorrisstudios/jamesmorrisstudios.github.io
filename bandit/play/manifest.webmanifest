@@ -1,0 +1,21 @@
+{
+  "id": "/bandit/play/",
+  "start_url": "/bandit/play/",
+  "scope": "/bandit/play/",
+  "name": "BandIt",
+  "short_name": "BandIt",
+  "description": "Play cards to claim squares and make rows of five. Against the computer or friends on the same device.",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#42A5F5",
+  "theme_color": "#42A5F5",
+  "categories": ["games"],
+  "lang": "en-US",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
