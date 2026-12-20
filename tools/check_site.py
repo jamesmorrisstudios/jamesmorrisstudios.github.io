@@ -174,8 +174,23 @@ def changed_files(base):
     return [line for line in out.splitlines() if line]
 
 
+def resolve_base(base):
+    """In GitHub Actions, HEAD is the PR's merge commit (base branch tip + PR), but the event's
+    pull_request.base.sha is not updated when the base branch moves. Diffing that stale sha
+    against the merge commit would count everything merged to main since as part of this PR.
+    So in a pull_request run, compare against the current tip of the base branch instead."""
+    ref = os.environ.get("GITHUB_BASE_REF")
+    if os.environ.get("GITHUB_ACTIONS") and ref:
+        tip = f"refs/remotes/origin/{ref}"
+        ok = subprocess.run(["git", "rev-parse", "--verify", "--quiet", tip],
+                            capture_output=True).returncode == 0
+        if ok:
+            return tip
+    return base
+
+
 def check_scope(base, head_ref):
-    files = changed_files(base)
+    files = changed_files(resolve_base(base))
     m = re.match(r"^([a-z0-9-]+?)-play-", head_ref or "")
     app = m.group(1) if m and m.group(1) in APP_DIRS else None
     if app:
