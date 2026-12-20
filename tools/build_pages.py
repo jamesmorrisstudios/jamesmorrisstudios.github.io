@@ -107,6 +107,32 @@ turtle, which slows the game down when it gets too fast.""",
         ],
         "screen_size": (540, 960),
     },
+    {
+        "dir": "randomly-remindme",
+        "name": "Randomly RemindMe",
+        "store_name": "Randomly RemindMe",
+        # Not on Google Play at the moment (2026-12-20); set the package to show the button.
+        "package": None,
+        "icon": "/images/randomly-remindme.png",
+        "privacy": "/randomly-remindme-privacy-policy.html",
+        "tagline": "Reminders that arrive at random times through the day.",
+        "about": [
+            """Trouble drinking enough water during the day? Want a nudge to step away from
+the screen now and then? Set up as many reminders as you like, and each one arrives at
+random times within the hours you choose, so they are harder to tune out.""",
+            """Run them every day or only on the days you pick, spread them out evenly if you
+prefer, and give each reminder its own text and sound.""",
+        ],
+        "features": [
+            "Any number of reminders, each set up on its own",
+            "Start and end times, and how many reminders during the day",
+            "Random times, or evenly spread if you prefer",
+            "Choose which days of the week each reminder runs",
+            "Your own notification text, tone and vibration",
+        ],
+        "screenshots": [],
+        "screen_size": (540, 960),
+    },
 ]
 
 PAGE = """<!doctype html>
@@ -133,10 +159,7 @@ PAGE = """<!doctype html>
       </div>
     </div>
 
-    <div class="actions">
 {actions}
-    </div>
-
 {screens}
     <h2>About</h2>
 {about}
@@ -159,9 +182,9 @@ PAGE = """<!doctype html>
 
 def main():
     for app in APPS:
-        actions = [
-            f'      <a class="button" href="{PLAY_URL.format(app["package"])}">Get it on Google Play</a>'
-        ]
+        actions = []
+        if app["package"]:
+            actions.append(f'      <a class="button" href="{PLAY_URL.format(app["package"])}">Get it on Google Play</a>')
         if os.path.exists(os.path.join(app["dir"], "play", "index.html")):
             actions.append(f'      <a class="button secondary" href="/{app["dir"]}/play/">Play in your browser</a>')
         w, h = app["screen_size"]
@@ -180,7 +203,7 @@ def main():
             icon=app["icon"],
             name=html.escape(app["name"]),
             tagline=app["tagline"],
-            actions="\n".join(actions),
+            actions=f'    <div class="actions">\n{chr(10).join(actions)}\n    </div>\n' if actions else "",
             screens=screens,
             about=about,
             features=features,
