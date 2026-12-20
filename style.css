@@ -185,6 +185,16 @@ h2 {
   border-radius: 12px;
 }
 
+@media (min-width: 700px) {
+  .screens li {
+    width: calc((100% - 36px) / 4);
+  }
+
+  .screens img {
+    width: 100%;
+  }
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
