@@ -71,7 +71,12 @@ reach 150,000.""",
             "Achievements and leaderboards with Google Play Games (Android app)",
             "No ads and no in-app purchases",
         ],
-        "screenshots": [],
+        "screenshots": [
+            ("/images/one-and-up/screen-1.webp", "A new game of One & Up: four 1s in the middle of the board, surrounded by edges numbered 1 to 5"),
+            ("/images/one-and-up/screen-2.webp", "One & Up mid-game: coloured number blocks fill the centre, the edges have grown to 8, and the score is 50,344"),
+            ("/images/one-and-up/screen-3.webp", "The Game Over screen in the dark theme, with a final score of 63,240 and a Try Again button"),
+            ("/images/one-and-up/screen-4.webp", "The High Scores screen, showing total play time and a top game of 63,240 with its date, top block and rounds"),
+        ],
         "screen_size": (540, 960),
     },
     {
