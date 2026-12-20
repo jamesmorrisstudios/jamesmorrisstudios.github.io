@@ -142,6 +142,28 @@ h2 {
   margin: 24px 0;
 }
 
+.actions {
+  align-items: center;
+}
+
+/* The badge image carries its own clear space (41 of 646px each side); the negative
+   margin lines the visible badge up with the text column without covering that space. */
+.play-badge {
+  display: inline-block;
+  margin: -12px 0 -12px -12px;
+  line-height: 0;
+}
+
+.play-badge img {
+  width: 190px;
+  height: auto;
+}
+
+.legal {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+}
+
 .button {
   display: inline-block;
   padding: 10px 20px;
