@@ -48,6 +48,14 @@ two or four players.""",
     },
 ]
 
+# Google's official badge, unmodified (images/google-play-badge.png, downloaded from
+# play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png).
+# Its built-in transparent margin is the required clear space (a quarter of the badge's
+# height), so don't trim it. Shown at a width where the badge itself is well over the
+# 28px minimum height.
+TRADEMARK = """    <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+"""
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -93,7 +101,7 @@ PAGE = """<!doctype html>
 
   <footer>
     Contact: <a href="mailto:support@jamesmorrisstudios.us">support@jamesmorrisstudios.us</a>
-  </footer>
+{trademark}  </footer>
 </body>
 </html>
 """
@@ -102,7 +110,8 @@ PAGE = """<!doctype html>
 def main():
     for app in APPS:
         actions = [
-            f'      <a class="button" href="{PLAY_URL.format(app["package"])}">Get it on Google Play</a>'
+            f'      <a class="play-badge" href="{PLAY_URL.format(app["package"])}">'
+            f'<img src="/images/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>'
         ]
         if os.path.exists(os.path.join(app["dir"], "play", "index.html")):
             actions.append(f'      <a class="button secondary" href="/{app["dir"]}/play/">Play in your browser</a>')
@@ -124,6 +133,7 @@ def main():
             about=about,
             features=features,
             privacy=app["privacy"],
+            trademark=TRADEMARK if app["package"] else "",
         )
         os.makedirs(app["dir"], exist_ok=True)
         path = os.path.join(app["dir"], "index.html")
