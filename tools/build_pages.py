@@ -46,6 +46,34 @@ two or four players.""",
         ],
         "screen_size": (540, 960),
     },
+    {
+        "dir": "match-the-block",
+        "name": "Match the Block",
+        "store_name": "Match the Block",
+        "package": "com.jamesmorrisstudios.matchblocks",
+        "icon": "/images/match-the-block.png",
+        "privacy": "/match-the-block-privacy-policy.html",
+        "tagline": "Tap every block of the target colour before time runs out.",
+        "about": [
+            """A 5&times;5 board of coloured blocks and a new target colour every round. Tap
+the blocks that match, as fast as you can: each tap in a round scores more than the last,
+and clearing every block of the colour is a combo. Tap the wrong colour, or let a round
+run out without a tap, and the game is over.""",
+            """Every few rounds the pace picks up. Combos earn diamonds, and diamonds buy the
+turtle, which slows the game down when it gets too fast.""",
+        ],
+        "features": [
+            "Quick rounds that speed up as you go",
+            "Combos and streaks that earn diamonds, and a turtle to slow things down",
+            "Your game in progress is saved, so you can pause and come back",
+            "Your top 10 games, total play time and longest game",
+            "Light and dark themes, with Material You colours on Android",
+            "Achievements and leaderboards with Google Play Games (Android app)",
+            "No ads and no in-app purchases",
+        ],
+        "screenshots": [],
+        "screen_size": (540, 960),
+    },
 ]
 
 PAGE = """<!doctype html>
@@ -76,10 +104,7 @@ PAGE = """<!doctype html>
 {actions}
     </div>
 
-    <ul class="screens" aria-label="Screenshots">
 {screens}
-    </ul>
-
     <h2>About</h2>
 {about}
 
@@ -111,6 +136,9 @@ def main():
             f'      <li><img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></li>'
             for src, alt in app["screenshots"]
         )
+        if screens:
+            screens = f'    <ul class="screens" aria-label="Screenshots">\n{screens}\n    </ul>\n'
+
         about = "\n".join(f"    <p>{p}</p>" for p in app["about"])
         features = "\n".join(f"      <li>{html.escape(f)}</li>" for f in app["features"])
         page = PAGE.format(
