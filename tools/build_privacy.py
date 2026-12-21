@@ -11,6 +11,7 @@ UPDATED = "October 26, 2026"
 CONTACT = "support@jamesmorrisstudios.us"
 GOOGLE_PRIVACY = "https://policies.google.com/privacy"
 OSM_PRIVACY = "https://osmfoundation.org/wiki/Privacy_Policy"
+GITHUB_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 
 PLAY_GAMES = (
     "Google Play Games",
@@ -76,9 +77,27 @@ on your device.</p>""",
     {
         "slug": "bandit-five",
         "name": "BandIt Five",
+        "kind": "an Android app and browser game",
+        "updated": "December 20, 2026",
         "stored": """<p>Your game in progress, finished games and statistics, and settings are
 stored on your device.</p>""",
-        "sections": [PLAY_GAMES, SHARING],
+        "sections": [PLAY_GAMES, SHARING, (
+            "Playing in a web browser",
+            f"""<p>BandIt can also be played in a web browser at
+<a href="/bandit/play/">www.jamesmorrisstudios.us/bandit/play/</a>. The browser version keeps
+your game in progress, finished games and statistics, and settings only in your browser's
+storage for this site, on your device. It also keeps a copy of the game's own files so it
+can work offline. None of this is sent to James Morris Studios.</p>
+    <p>The browser version has no Google Play Games, ads, analytics, accounts or tracking, and
+loads nothing from other sites. Sharing uses your device's share sheet, or saves the
+picture to your device if there isn't one, and goes only where you choose. If your browser
+blocks storage, for example in some private windows, the game won't start.</p>
+    <p>You can remove the browser version's data at any time by clearing this site's data in
+your browser's settings.</p>
+    <p>The site is hosted by GitHub Pages. Like any web host, GitHub receives the standard
+information of a web request, such as your IP address, when your browser loads the game,
+and handles it under the <a href="{GITHUB_PRIVACY}">GitHub General Privacy Statement</a>.</p>""",
+        )],
         "permissions": [],
     },
 ]
@@ -101,7 +120,7 @@ PAGE = """<!doctype html>
     <h1>Privacy Policy for {name}</h1>
     <p class="muted">Last updated: {updated}</p>
 
-    <p>This policy explains how {name}, an Android app by James Morris Studios, handles your
+    <p>This policy explains how {name}, {kind} by James Morris Studios, handles your
 information.</p>
 
     <h2>Summary</h2>
@@ -156,6 +175,7 @@ def main():
             title=f"Privacy Policy - {app['name']}",
             name=app["name"],
             updated=app.get("updated", UPDATED),
+            kind=app.get("kind", "an Android app"),
             stored=app["stored"],
             sections=sections,
             permissions=permissions,
