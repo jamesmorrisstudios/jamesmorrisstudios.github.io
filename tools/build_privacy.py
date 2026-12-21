@@ -61,9 +61,27 @@ automation app, the app sends only the intent you configured, to the app you cho
     {
         "slug": "match-the-block",
         "name": "Match the Block",
+        "kind": "an Android app and browser game",
+        "updated": "December 20, 2026",
         "stored": """<p>Your game in progress, high scores, statistics and settings are stored
 on your device.</p>""",
-        "sections": [PLAY_GAMES, SHARING],
+        "sections": [PLAY_GAMES, SHARING, (
+            "Playing in a web browser",
+            f"""<p>Match the Block can also be played in a web browser at
+<a href="/match-the-block/play/">www.jamesmorrisstudios.us/match-the-block/play/</a>. The
+browser version keeps your game in progress, high scores, statistics and settings only in
+your browser's storage for this site, on your device. It also keeps a copy of the game's
+own files so it can work offline. None of this is sent to James Morris Studios.</p>
+    <p>The browser version has no Google Play Games, ads, analytics, accounts or tracking, and
+loads nothing from other sites. Sharing uses your device's share sheet, or saves the
+picture to your device if there isn't one, and goes only where you choose. If your browser
+blocks storage, for example in some private windows, the game won't start.</p>
+    <p>You can remove the browser version's data at any time by clearing this site's data in
+your browser's settings.</p>
+    <p>The site is hosted by GitHub Pages. Like any web host, GitHub receives the standard
+information of a web request, such as your IP address, when your browser loads the game,
+and handles it under the <a href="{GITHUB_PRIVACY}">GitHub General Privacy Statement</a>.</p>""",
+        )],
         "permissions": [],
     },
     {
