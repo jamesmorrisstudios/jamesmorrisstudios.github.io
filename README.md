@@ -28,6 +28,48 @@ repository: its publish script opens a PR here from a branch named
 app's first build is merged, set `"web": True` for it in `build_pages.py` (a normal site
 PR) to show the "Play in your browser" button.
 
+### How a game goes live on the site
+
+BandIt went live this way on 2026-12-20; One & Up and Match the Block follow the same steps.
+`<app>` is the site folder name: `bandit`, `one-and-up`, `match-the-block`.
+
+1. **Build to the site's rules** (in the game repo):
+   - The manifest's `id`, `start_url` and `scope` are all `/<app>/play/`.
+   - `sw.js` sits in that folder and uses scope `./`.
+   - Cache, localStorage and IndexedDB names start with the app's prefix (for example
+     `bandit-`), because they're shared across the whole site.
+   - No source maps, and no file over 50 MB.
+   - `BUILD.txt` has three lines:
+
+         <App> <version>
+         <repo> commit <40-hex sha>
+         built <UTC ISO time>
+
+2. **Publish**: the game's publish script opens a PR here.
+   - The branch is named `<app>-play-<version>-<short sha>`, for example
+     `bandit-play-3.0.0-de57bd3`.
+   - The PR replaces only `<app>/play/`.
+3. **Check**: "Site checks" runs on the PR. It must pass: only `<app>/play/` changed,
+   `BUILD.txt` was updated, and the manifest and service worker stay inside the folder.
+   Run it locally with:
+
+       python3 tools/check_site.py --base origin/main --head-ref <branch>
+
+4. **Merge**: the owner (or the Assistant, if the owner allows it) merges the PR. Pages
+   deploys in a minute or two. Check that `https://www.jamesmorrisstudios.us/<app>/play/`
+   loads and that its `BUILD.txt` shows the new version.
+5. **First build only: turn on the button.** Open a normal site PR (not from a
+   `-play-` branch) that does two things:
+   - Sets `"web": True` for the app in `tools/build_pages.py`.
+   - Adds a "Playing in a web browser" section to the app's policy in
+     `tools/build_privacy.py`, and updates its date. BandIt's section is the model. Never
+     change the policy's file name.
+
+   Run both scripts and commit the output. Until step 4 has deployed, the link check fails
+   on purpose. Merge the PR, then check the live app page and policy.
+
+Later builds repeat steps 2–4 only.
+
 ## Checks on pull requests
 
 `.github/workflows/check.yml` runs on every PR:
