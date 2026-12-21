@@ -1,0 +1,21 @@
+{
+  "id": "/one-and-up/play/",
+  "start_url": "/one-and-up/play/",
+  "scope": "/one-and-up/play/",
+  "name": "One & Up",
+  "short_name": "One & Up",
+  "description": "A sliding number puzzle: swipe to slide and merge blocks on a 6×6 board, and grow all four sides evenly.",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2196F3",
+  "theme_color": "#2196F3",
+  "categories": ["games"],
+  "lang": "en-US",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
