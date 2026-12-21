@@ -87,9 +87,29 @@ and handles it under the <a href="{GITHUB_PRIVACY}">GitHub General Privacy State
     {
         "slug": "one-and-up",
         "name": "One &amp; Up",
+        "kind": "an Android app and browser game",
+        "updated": "December 20, 2026",
         "stored": """<p>Your game in progress, high scores, statistics and settings are stored
 on your device.</p>""",
-        "sections": [PLAY_GAMES, SHARING],
+        "sections": [PLAY_GAMES, SHARING, (
+            "Playing in a web browser",
+            f"""<p>One &amp; Up can also be played in a web browser at
+<a href="/one-and-up/play/">www.jamesmorrisstudios.us/one-and-up/play/</a>. The browser
+version keeps your game in progress, total play time and finished games (score, highest edge,
+rounds, duration and when you finished), and your settings (theme, text colour, sound effects
+and music) only in your browser's storage for this site, on your device. It also keeps a copy
+of the game's own files so it can work offline. It uses no cookies, and none of this is sent
+to James Morris Studios.</p>
+    <p>The browser version has no Google Play Games, ads, analytics, accounts or tracking, and
+loads nothing from other sites. Links you tap in Help, such as rating the app, open in a new
+tab, and Contact support opens your email app. Sharing uses your device's share sheet, or
+saves the picture to your device if there isn't one, and goes only where you choose.</p>
+    <p>You can remove the browser version's data at any time by clearing this site's data in
+your browser's settings.</p>
+    <p>The site is hosted by GitHub Pages. Like any web host, GitHub receives the standard
+information of a web request, such as your IP address, when your browser loads the game,
+and handles it under the <a href="{GITHUB_PRIVACY}">GitHub General Privacy Statement</a>.</p>""",
+        )],
         "permissions": [],
     },
     {
