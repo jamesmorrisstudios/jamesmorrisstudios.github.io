@@ -101,7 +101,9 @@ and music) only in your browser's storage for this site, on your device. It also
 of the game's own files so it can work offline. It uses no cookies, and none of this is sent
 to James Morris Studios.</p>
     <p>The browser version has no Google Play Games, ads, analytics, accounts or tracking, and
-loads nothing from other sites.</p>
+loads nothing from other sites. Links you tap in Help, such as rating the app, open in a new
+tab, and Contact support opens your email app. Sharing uses your device's share sheet, or
+saves the picture to your device if there isn't one, and goes only where you choose.</p>
     <p>You can remove the browser version's data at any time by clearing this site's data in
 your browser's settings.</p>
     <p>The site is hosted by GitHub Pages. Like any web host, GitHub receives the standard
