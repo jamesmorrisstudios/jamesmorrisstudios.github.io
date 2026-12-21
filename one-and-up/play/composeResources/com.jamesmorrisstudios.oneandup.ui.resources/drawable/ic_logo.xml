@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon on a rounded square, for the drawer: Compose cannot draw an adaptive icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#F5F5F5" android:pathData="M12,0h40a12,12 0,0 1,12 12v40a12,12 0,0 1,-12 12h-40a12,12 0,0 1,-12 -12v-40a12,12 0,0 1,12 -12z" />
+    <group android:translateX="-22" android:translateY="-22">
+        <!-- The "1" -->
+        <path android:fillColor="#2196F3" android:pathData="M39,34h5v40h-5zM39,34h5v5L34,45v-5zM34,70h15v4h-15z" />
+        <!-- The up arrow -->
+        <path android:fillColor="#2196F3" android:pathData="M64,40h5v34h-5zM56.5,44L66.5,32L76.5,44zM59,70h15v4h-15z" />
+        <!-- The "&amp;" -->
+        <path android:strokeColor="#00C853" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M60,66L48.5,52.5Q46,49.5 48.5,47Q51,44.5 53.5,47Q56,49.5 53.5,52.5L47.5,59Q45,62 47.5,64.5Q50,67 53,65.5L60.5,58" />
+    </group>
+</vector>

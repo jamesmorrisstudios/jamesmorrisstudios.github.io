@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One &amp; Up</title>
+  <meta name="description" content="A sliding number puzzle: swipe to slide and merge blocks on a 6×6 board, and grow all four sides evenly.">
+  <meta name="theme-color" content="#2196F3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #2196F3; }
+    /* Compose fills this and replaces what's in it; the banner below sits outside it */
+    #app { position: fixed; inset: 0; }
+    #status {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 16px; font: 16px system-ui, sans-serif; color: #fff; text-align: center;
+      padding: 16px; box-sizing: border-box;
+    }
+    #status img { width: 96px; height: 96px; }
+    #update {
+      position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      z-index: 10; display: none; align-items: center; gap: 12px; padding: 10px 12px 10px 16px;
+      border-radius: 8px; background: #303030; color: #fff; font: 14px system-ui, sans-serif;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .3); max-width: calc(100% - 32px); box-sizing: border-box;
+    }
+    #update button {
+      border: 0; border-radius: 16px; padding: 8px 14px; background: #2196F3; color: #fff;
+      font: 600 14px system-ui, sans-serif; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="status">
+    <img src="icons/icon.svg" alt="">
+    <div id="message">Loading One &amp; Up…</div>
+    <noscript>One &amp; Up needs JavaScript to run.</noscript>
+  </div>
+  <div id="update" role="status">
+    <span>A new version of One &amp; Up is ready.</span>
+    <button type="button" id="reload">Reload</button>
+  </div>
+  <script>
+    // Compose's resource loader keeps a Cache Storage cache under a fixed name that every
+    // Compose app on this origin would share, and resets it each session. The site's other
+    // apps share the origin, so One & Up's goes under its own name instead.
+    if (self.caches) {
+      const renamed = (name) => name === "compose_web_resources_cache" ? "oneandup-play-compose-resources" : name;
+      for (const method of ["open", "delete", "has"]) {
+        const original = caches[method].bind(caches);
+        caches[method] = (name, ...rest) => original(renamed(name), ...rest);
+      }
+    }
+    // Compose for the web needs WebAssembly garbage collection (Chrome 119, Firefox 120, Safari 18.2)
+    const supported = (() => {
+      try {
+        // A module that uses a GC struct type: validates only where WasmGC is supported
+        return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,127,0]));
+      } catch (e) { return false; }
+    })();
+    const show = (text) => { document.getElementById("message").textContent = text; };
+    // Games and settings are saved in the browser's origin-private file system, which some
+    // private windows and embedded browsers don't allow
+    const canSave = async () => {
+      try {
+        await navigator.storage.getDirectory();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+    // A new build waits until every One & Up window closes, which an installed app may never do.
+    // Offer to switch now: the game is saved after every swipe, so a reload loses nothing.
+    const offerUpdates = (registration) => {
+      const banner = document.getElementById("update");
+      const offer = (worker) => {
+        banner.style.display = "flex";
+        document.getElementById("reload").onclick = () => worker.postMessage("SKIP_WAITING");
+      };
+      // Only when a build is already running this page: the first install isn't an update
+      if (!navigator.serviceWorker.controller) return;
+      if (registration.waiting) offer(registration.waiting);
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed") offer(worker);
+        });
+      });
+      let reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!reloading) { reloading = true; location.reload(); }
+      });
+      // Installed apps can stay open for days: look for a new build when they come back
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") registration.update();
+      });
+    };
+    (async () => {
+      if (!supported) {
+        show("This browser can't run One & Up. Try a recent Chrome, Edge, Firefox or Safari.");
+        return;
+      }
+      if (!(await canSave())) {
+        show("One & Up needs to save your game, and this window doesn't allow it. Private windows often don't: try a normal window.");
+        return;
+      }
+      if ("serviceWorker" in navigator) {
+        // updateViaCache "none": the worker and its precache list skip the 10-minute HTTP cache
+        navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" })
+          .then(offerUpdates);
+      }
+      const script = document.createElement("script");
+      script.src = "oneandup.js";
+      script.type = "application/javascript";
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>
