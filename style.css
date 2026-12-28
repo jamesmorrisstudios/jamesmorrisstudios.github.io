@@ -222,6 +222,11 @@ th {
   scroll-snap-type: x mandatory;
 }
 
+/* No buttons in between (an app that isn't on Google Play or the web yet). */
+.app-hero + .screens {
+  margin-top: 20px;
+}
+
 .screens li {
   flex: none;
   scroll-snap-align: start;
@@ -238,6 +243,12 @@ th {
 @media (min-width: 700px) {
   .screens li {
     width: calc((100% - 36px) / 4);
+  }
+
+  /* Five or more: narrower, so part of the next one shows that the row scrolls. */
+  .screens li:first-child:nth-last-child(n + 5),
+  .screens li:first-child:nth-last-child(n + 5) ~ li {
+    width: calc((100% - 48px) / 4.4);
   }
 
   .screens img {
