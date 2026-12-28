@@ -10,7 +10,6 @@ import html
 UPDATED = "October 26, 2026"
 CONTACT = "support@jamesmorrisstudios.us"
 GOOGLE_PRIVACY = "https://policies.google.com/privacy"
-OSM_PRIVACY = "https://osmfoundation.org/wiki/Privacy_Policy"
 GITHUB_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
 
 PLAY_GAMES = (
@@ -32,30 +31,34 @@ APPS = [
     {
         "slug": "randomly-remindme",
         "name": "Randomly RemindMe",
+        "updated": "December 28, 2026",
+        "summary_extra": """ From version 3.0.0 it doesn't have
+permission to use the internet.""",
         "stored": """<p>Your reminders, their messages, images and logs, and your settings are
-stored on your device. Backups and exports are saved only where you choose to save them.</p>""",
+stored on your device. Backups and exports are saved or shared only where you choose. When you
+share something with another app, that app handles it under its own policy.</p>""",
+        "removal": """The app's data is removed when you uninstall it. Backups and exports you
+saved elsewhere stay until you delete them.</p>
+    <p>""",
         "sections": [
-            ("Location", """<p>Location-based reminders use your device's location to check
-whether you are in a reminder's area. This happens on your device and your location is not
-sent anywhere. The app only uses location if you set up a location-based reminder and grant
-the location permission.</p>"""),
-            ("Maps", f"""<p>When you pick a location for a reminder, the map is loaded from
-OpenStreetMap's tile servers. Those servers receive the normal information of a web request,
-such as your IP address and which map area is shown, and handle it under the
-<a href="{OSM_PRIVACY}">OpenStreetMap Foundation Privacy Policy</a>.</p>"""),
-            ("RSS feeds and reminder packs", """<p>If a reminder uses an RSS feed for its
-messages, the app downloads that feed from the address you entered. If you open a link to a
-reminder pack, the app downloads that file. No information about you is sent with these
-requests beyond what any web request includes.</p>"""),
-            ("Automation apps", """<p>If you set a reminder to send an Android intent to an
-automation app, the app sends only the intent you configured, to the app you chose.</p>"""),
+            ("Images, sounds and backup files", """<p>The app only opens the images and backup
+files you choose. To let you pick a sound for a reminder, it lists the notification, alarm and
+ringtone sounds on your device. This stays on your device.</p>"""),
+            ("Links", """<p>Some buttons open a web page or the app store in another app, such
+as your browser. That site or app handles your visit under its own policy.</p>"""),
         ],
         "permissions": [
-            ("Notifications, alarms and vibration", "to deliver reminders at their scheduled times"),
+            ("Notifications, exact alarms and vibration", "to show reminders at their times"),
             ("Run at startup", "to reschedule reminders after the device restarts"),
-            ("Location", "only for location-based reminders"),
-            ("Internet and network state", "for maps, RSS feeds and reminder packs"),
-            ("Storage", "for images, backups and exports you choose"),
+            ("Keep the device awake", "to finish handling a reminder when it's due"),
+        ],
+        "after_permissions": [
+            ("Older versions", """<p>Versions before 3.0.0 can use your location for
+location-based reminders, load maps from OpenStreetMap, and download RSS feeds and reminder
+packs you chose. They can also send an Android intent you set up to an automation app. Your
+location is only checked on your device and isn't sent anywhere. Servers for maps, feeds and
+reminder packs receive the normal information of a web request, such as your IP address. These
+features were removed in version 3.0.0.</p>"""),
         ],
     },
     {
@@ -140,6 +143,8 @@ and handles it under the <a href="{GITHUB_PRIVACY}">GitHub General Privacy State
     },
 ]
 
+REMOVAL = "This information is removed when you uninstall the app. "
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -163,11 +168,11 @@ information.</p>
 
     <h2>Summary</h2>
     <p>James Morris Studios does not collect, store, sell or share any personal information
-from {name}. The app has no ads, analytics or tracking.</p>
+from {name}. The app has no ads, analytics or tracking.{summary_extra}</p>
 
     <h2>Information stored on your device</h2>
     {stored}
-    <p>This information is removed when you uninstall the app. If Android backup is turned
+    <p>{removal}If Android backup is turned
 on for your device, Android may include the app's data in your device backup in your
 Google account and restore it when you reinstall the app or set up a new device. That
 backup is handled by Google under the
@@ -176,7 +181,7 @@ device's backup settings. James Morris Studios never receives this data.</p>
 {sections}
     <h2>Permissions</h2>
 {permissions}
-
+{after_permissions}
     <h2>Children</h2>
     <p>Because the app does not collect personal information, it does not knowingly collect
 information from children.</p>
@@ -198,9 +203,12 @@ date.</p>
 """
 
 
+def render_sections(sections):
+    return "".join(f"\n    <h2>{title}</h2>\n    {body}\n" for title, body in sections)
+
+
 def main():
     for app in APPS:
-        sections = "".join(f"\n    <h2>{title}</h2>\n    {body}\n" for title, body in app["sections"])
         if app["permissions"]:
             items = "\n".join(
                 f"      <li><strong>{html.escape(name)}</strong>: {html.escape(why)}</li>"
@@ -215,8 +223,11 @@ def main():
             updated=app.get("updated", UPDATED),
             kind=app.get("kind", "an Android app"),
             stored=app["stored"],
-            sections=sections,
+            summary_extra=app.get("summary_extra", ""),
+            removal=app.get("removal", REMOVAL),
+            sections=render_sections(app["sections"]),
             permissions=permissions,
+            after_permissions=render_sections(app.get("after_permissions", [])),
             contact=CONTACT,
             google_privacy=GOOGLE_PRIVACY,
         )
