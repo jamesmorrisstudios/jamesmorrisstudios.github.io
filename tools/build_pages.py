@@ -124,6 +124,7 @@ turtle, which slows the game down when it gets too fast.""",
         "package": None,
         "web": False,
         "icon": "/images/randomly-remindme.png",
+        "howto": "/randomly-remindme-howto.html",
         "privacy": "/randomly-remindme-privacy-policy.html",
         "tagline": "Reminders that arrive at random times through the day.",
         "about": [
@@ -190,7 +191,7 @@ PAGE = """<!doctype html>
 {features}
     </ul>
 
-    <p class="links"><a href="{privacy}">Privacy policy</a></p>
+    <p class="links">{howto}<a href="{privacy}">Privacy policy</a></p>
   </main>
 
   <footer>
@@ -231,6 +232,7 @@ def main():
             screens=screens,
             about=about,
             features=features,
+            howto=f'<a href="{app["howto"]}">How to use the app</a>\n      ' if app.get("howto") else "",
             privacy=app["privacy"],
             trademark=TRADEMARK if app["package"] else "",
         )
