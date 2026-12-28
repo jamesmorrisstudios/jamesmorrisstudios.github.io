@@ -5,3 +5,5 @@ bandit-five-privacy-policy.html
 match-the-block-privacy-policy.html
 one-and-up-privacy-policy.html
 randomly-remindme-privacy-policy.html
+# Randomly RemindMe's Help buttons open this page.
+randomly-remindme-howto.html

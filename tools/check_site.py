@@ -48,7 +48,7 @@ def check_protected():
         paths = [line.strip() for line in f if line.strip() and not line.startswith("#")]
     for p in paths:
         if not os.path.isfile(p):
-            fail(f"{p} is missing. It is a protected URL (linked from Google Play); "
+            fail(f"{p} is missing. It is a protected URL (linked from Google Play or an app); "
                  f"it must not be removed or renamed.")
     # Every generated policy must be on the protected list, so a new app's policy is
     # protected from the day it is added.
