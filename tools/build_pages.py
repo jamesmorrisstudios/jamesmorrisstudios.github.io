@@ -144,7 +144,13 @@ text and sound, and snooze, complete or dismiss them straight from the notificat
             "A history of when each reminder was shown, completed or dismissed",
             "Back up your reminders to a file and restore them",
         ],
-        "screenshots": [],
+        "screenshots": [
+            ("/images/randomly-remindme/screen-1.webp", "All your reminders, and when each one comes next: a list of four reminders with their next date and time and an on/off switch"),
+            ("/images/randomly-remindme/screen-2.webp", "A Stand up and stretch notification with Dismiss, Snooze and Complete buttons"),
+            ("/images/randomly-remindme/screen-3.webp", "Choosing when a reminder arrives: days of the week, random times, start and end times, and how many reminders"),
+            ("/images/randomly-remindme/screen-4.webp", "Editing a reminder: its title, note, picture and messages"),
+            ("/images/randomly-remindme/screen-5.webp", "Sound, vibration and snooze settings for a reminder"),
+        ],
         "screen_size": (540, 960),
     },
 ]
