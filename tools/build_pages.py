@@ -8,6 +8,10 @@ when an app has "web": True. Turn it on in a site PR after the app's first build
 merged; tools/check_site.py fails the link check if it's on before the build exists.
 
 The privacy policy pages are separate (tools/build_privacy.py) and keep their URLs.
+
+Screenshots are never edited after they're taken: no cropping, resizing, converting or
+retouching. Copy the captured files into images/<dir>/ byte for byte and give their real
+pixel size as "screen_size"; style.css sets the size they're shown at.
 """
 import html
 import os
@@ -145,13 +149,13 @@ text and sound, and snooze, complete or dismiss them straight from the notificat
             "Back up your reminders to a file and restore them",
         ],
         "screenshots": [
-            ("/images/randomly-remindme/screen-1.webp", "All your reminders, and when each one comes next: a list of four reminders with their next date and time and an on/off switch"),
-            ("/images/randomly-remindme/screen-2.webp", "A Stand up and stretch notification with Dismiss, Snooze and Complete buttons"),
-            ("/images/randomly-remindme/screen-3.webp", "Choosing when a reminder arrives: days of the week, random times, start and end times, and how many reminders"),
-            ("/images/randomly-remindme/screen-4.webp", "Editing a reminder: its title, note, picture and messages"),
-            ("/images/randomly-remindme/screen-5.webp", "Sound, vibration and snooze settings for a reminder"),
+            ("/images/randomly-remindme/1-reminders.png", "All your reminders, and when each one comes next: a list of four reminders with their next date and time and an on/off switch"),
+            ("/images/randomly-remindme/2-notification.png", "A Stand up and stretch notification over the list of reminders, with Dismiss, Snooze and Complete buttons"),
+            ("/images/randomly-remindme/3-when.png", "Choosing when a reminder arrives: days of the week, random times, start and end times, and how many reminders"),
+            ("/images/randomly-remindme/4-messages.png", "Editing a reminder: its title, note, picture and messages"),
+            ("/images/randomly-remindme/5-snooze.png", "Sound, vibration and snooze settings for a reminder"),
         ],
-        "screen_size": (540, 960),
+        "screen_size": (1080, 1920),
     },
 ]
 

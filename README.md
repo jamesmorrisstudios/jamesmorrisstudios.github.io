@@ -27,6 +27,10 @@ that address, so it's on the protected list and must not move.
 
     python3 tools/build_pages.py
 
+**Screenshots are never edited after they're taken**: no cropping, resizing, converting or
+retouching. Copy the captured files into `images/<app>/` byte for byte; `style.css` sets the
+size they're shown at. Discard any screenshot that was changed.
+
 Each game's web version (a PWA) lives in `<app>/play/`. It is published by the game's own
 repository: its publish script opens a PR here from a branch named
 `<app>-play-<version>-<sha>` that replaces only that folder. The owner merges it. After an
