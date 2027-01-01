@@ -124,8 +124,8 @@ turtle, which slows the game down when it gets too fast.""",
         "dir": "randomly-remindme",
         "name": "Randomly RemindMe",
         "store_name": "Randomly RemindMe",
-        # Not on Google Play at the moment (2026-12-20); set the package to show the button.
-        "package": None,
+        "package": "jamesmorrisstudios.com.randremind",
+        "pro": ("Randomly RemindMe Pro on Google Play", "jamesmorrisstudios.com.randremind.donate"),
         "web": False,
         "icon": "/images/randomly-remindme.png",
         "howto": "/randomly-remindme-howto.html",
@@ -137,11 +137,12 @@ the screen now and then? Set up as many reminders as you like, and each one arri
 random times within the hours you choose, so they are harder to tune out.""",
             """Run them every day or only on the days you pick, give each reminder its own
 text and sound, and snooze, complete or dismiss them straight from the notification.""",
+            "Needs Android 8.0 or newer.",
         ],
         "features": [
             "Any number of reminders, each set up on its own",
             "Start and end times, and how many reminders during the day",
-            "Random times spread through the window, or specific times, or every few minutes or hours",
+            "Random times within those hours, or specific times, or every few minutes or hours",
             "Choose which days of the week each reminder runs",
             "Your own notification text, tone and vibration",
             "Snooze, complete or dismiss from the notification",
@@ -220,6 +221,9 @@ def main():
                 f'      <a class="play-badge" href="{PLAY_URL.format(app["package"])}">'
                 f'<img src="/images/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>'
             )
+        if app.get("pro"):
+            label, package = app["pro"]
+            actions.append(f'      <a href="{PLAY_URL.format(package)}">{html.escape(label)}</a>')
         if app["web"]:
             actions.append(f'      <a class="button secondary" href="/{app["dir"]}/play/">Play in your browser</a>')
         w, h = app["screen_size"]
